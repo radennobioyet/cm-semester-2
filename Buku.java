@@ -1,16 +1,14 @@
-public class Buku {
-    String kodeBuku;
-    String judul;
-    int tahunTerbit;
+class Buku {
+    String kode, judul;
+    int tahun;
 
-    // Konstruktor sesuai class diagram
-    public Buku(String kode, String judul, int tahun) {
-        this.kodeBuku = kode;
+    Buku(String kode, String judul, int tahun) {
+        this.kode = kode;
         this.judul = judul;
-        this.tahunTerbit = tahun;
+        this.tahun = tahun;
     }
 
-    public void tampilBuku() {
-        System.out.println("Kode: " + kodeBuku + " | Judul: " + judul + " | Tahun: " + tahunTerbit);
+    void tampil() {
+        System.out.printf("%-5s | %-12s | %d\n", kode, judul, tahun);
     }
 }

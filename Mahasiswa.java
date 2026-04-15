@@ -1,16 +1,13 @@
-public class Mahasiswa {
-    String nim;
-    String nama;
-    String prodi;
+class Mahasiswa {
+    String nim, nama, prodi;
 
-    // Konstruktor sesuai class diagram
-    public Mahasiswa(String nim, String nama, String prodi) {
+    Mahasiswa(String nim, String nama, String prodi) {
         this.nim = nim;
         this.nama = nama;
         this.prodi = prodi;
     }
 
-    public void tampilMahasiswa() {
-        System.out.println("NIM: " + nim + " | Nama: " + nama + " | Prodi: " + prodi);
+    void tampil() {
+        System.out.printf("%-6s | %-5s | %-25s\n", nim, nama, prodi);
     }
 }

@@ -1,30 +1,28 @@
-public class Peminjaman {
-    Mahasiswa mhs;
-    Buku buku;
-    int lamaPinjam;
-    int batasPinjam = 5; // Batas maksimal sesuai ketentuan [cite: 23, 27]
-    int terlambat;
-    int denda;
+class Peminjaman {
+    String nim, nama, judul;
+    int lamaPinjam, denda;
 
-    public Peminjaman(Mahasiswa mhs, Buku buku, int lamaPinjam) {
-        this.mhs = mhs;
-        this.buku = buku;
+    Peminjaman(String nim, String nama, String judul, int lamaPinjam) {
+        this.nim = nim;
+        this.nama = nama;
+        this.judul = judul;
         this.lamaPinjam = lamaPinjam;
-        hitungDenda(); // Otomatis hitung saat objek dibuat [cite: 15]
+        hitungDenda();
     }
 
-    public void hitungDenda() {
-        if (lamaPinjam > batasPinjam) {
-            terlambat = lamaPinjam - batasPinjam;
-            denda = terlambat * 2000; // Denda Rp 2.000 per hari [cite: 24]
+    void hitungDenda() {
+        int batas = 5;
+        int telat = lamaPinjam - batas;
+
+        if (telat > 0) {
+            denda = telat * 2000;
         } else {
-            terlambat = 0;
-            denda = 0; // Jika tidak terlambat denda = 0 [cite: 25]
+            denda = 0;
         }
     }
 
-    public void tampilPeminjaman() {
-        System.out.println(mhs.nama + " | " + buku.judul + " | Lama: " + lamaPinjam + 
-                           " | Terlambat: " + terlambat + " | Denda: " + denda);
+    void tampil() {
+        System.out.printf("%-6s | %-5s | %-12s | %2d hari | Denda: %d\n",
+                nim, nama, judul, lamaPinjam, denda);
     }
 }
